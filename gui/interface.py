@@ -505,20 +505,8 @@ class AmirWindow(QMainWindow):
                 success, message = self.actions.change_volume("up")
 
             elif intent == "close_window":
-                answer = QMessageBox.question(
-                    self,
-                    "تأیید بستن پنجره",
-                    "آیا مطمئنی می‌خواهی پنجره فعال بسته شود؟",
-                    QMessageBox.StandardButton.Yes |
-                    QMessageBox.StandardButton.No,
-                    QMessageBox.StandardButton.No
-                )
 
-                if answer == QMessageBox.StandardButton.Yes:
-                    success, message = self.actions.close_active_window()
-                else:
-                    success = False
-                    message = "عملیات بستن پنجره لغو شد."
+                success, message = self.actions.close_active_window()
 
             elif intent == "search_web":
                 success, message = self.actions.search_web(target)
